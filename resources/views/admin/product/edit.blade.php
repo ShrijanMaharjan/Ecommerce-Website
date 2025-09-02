@@ -40,6 +40,22 @@
             @enderror
         </div>
 
+        <div>
+                <label class="block text-sm font-medium text-gray-700">Categories</label>
+                <div class="mt-2 space-y-2">
+                    @foreach($categories as $category)
+                        <label class="flex items-center">
+                            <input type="checkbox" 
+                                   name="categories[]" 
+                                   value="{{ $category->id }}"
+                                   {{ (in_array($category->id, old('categories', $product->categories->pluck('id')->toArray()))) ? 'checked' : '' }}
+                                   class="rounded border-gray-300 text-indigo-600 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                            <span class="ml-2 text-gray-700">{{ $category->name }}</span>
+                        </label>
+                    @endforeach
+                </div>
+            </div>
+
         {{-- Price--}}
         <div class="mb-4">
             <label for="price">Product Price:</label>
@@ -48,6 +64,17 @@
                 <p class="text-red-500 text-sm mt-1">{{$message}}</p>                
             @enderror
         </div>
+
+        <div class="mb-4">
+    <label for="is_featured" class="block font-medium text-sm text-gray-700">Featured:</label>
+    <select name="is_featured" id="is_featured" class="form-select mt-1 block w-full">
+        <option value="0" >No</option>
+        <option value="1" >Yes</option>
+    </select>
+    @error('is_featured')
+        <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+    @enderror
+</div>
 
     
 
@@ -104,6 +131,17 @@
         </div>
     </form>
 </div>
+@if ($errors->any())
+    <div class="mt-6 p-4 bg-red-100 border border-red-400 text-red-700 rounded">
+        <h2 class="font-bold mb-2">Please fix the following errors:</h2>
+        <ul class="list-disc list-inside">
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+    
+@endif
 
 </body>
 </div>

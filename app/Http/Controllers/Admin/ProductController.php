@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Product;
+use App\Models\Category;
+use Dotenv\Util\Str;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -23,7 +25,8 @@ class ProductController extends Controller
      */
     public function create()
     {
-        return view('admin.product.create');
+        $categories = Category::all();
+        return view('admin.product.create', compact('categories'));
     }
 
     /**
@@ -46,7 +49,8 @@ class ProductController extends Controller
             $data['image'] = $request->file('image')->store('products', 'public');
         }
 
-        Product::create($data);
+        $product = Product::create($data);
+        $product->categories()->sync($request->categories ?? []);
 
         return redirect()->route('product.index')->with('success', 'Product created successfully.');
     }
@@ -73,7 +77,8 @@ class ProductController extends Controller
     public function edit(string $id)
     {
         $product = Product::findOrFail($id);
-        return view('admin.product.edit', compact('product'));
+        $categories = Category::all();
+        return view('admin.product.edit', compact('product', 'categories'));
     }
 
     /**
@@ -95,7 +100,7 @@ class ProductController extends Controller
         $data = $request->only(['name', 'description', 'price', 'stock']);
 
         // Handle featured input properly
-        $data['is_featured'] = $request->input('is_featured') == '1';
+        $data['is_featured'] = $request->input('is_featured');
 
         if ($request->hasFile('image')) {
             if ($product->image && Storage::disk('public')->exists($product->image)) {
@@ -106,6 +111,7 @@ class ProductController extends Controller
         }
 
         $product->update($data);
+        $product->categories()->sync($request->categories ?? []);
 
         return redirect()->route('product.index')->with('success', 'Product updated successfully.');
     }

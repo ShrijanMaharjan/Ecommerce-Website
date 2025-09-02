@@ -40,6 +40,22 @@
                                     @enderror
                                 </div>
 
+                                <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Categories</label>
+            <div class="mt-2 flex flex-wrap gap-4">
+                @foreach($categories as $category)
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" 
+                               name="categories[]" 
+                               value="{{ $category->id }}"
+                               {{ in_array($category->id, old('categories', [])) ? 'checked' : '' }}
+                               class="h-5 w-5 rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                        <span class="text-gray-700 text-sm">{{ $category->name }}</span>
+                    </label>
+                @endforeach
+            </div>
+            
+
                                 {{-- Price --}}
                                 <div class="mb-4">
                                     <label for="price">Product Price:</label>

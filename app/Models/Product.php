@@ -16,4 +16,8 @@ class Product extends Model
         'stock',
         'image'
     ];
+    public function categories()
+    {
+        return $this->belongsToMany(Category::class, 'product_category');
+    }
 }
